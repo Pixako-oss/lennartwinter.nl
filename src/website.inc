@@ -1,10 +1,21 @@
 %include "asmonly.inc"
 %include "components/navlink.inc"
-%include "components/feature.inc"
+%include "components/project.inc"
+%include "components/codeline.inc"
+%include "components/tilemap.inc"
+%include "components/post.inc"
 %include "pages/sitepage.inc"
+%include "models/user.inc"
+%include "models/session.inc"
+%include "auth/auth.inc"
 
+extern Blog.register
 extern stylesheet
 extern home_page
-extern about_page
-extern greet_page
+extern projects_page
+extern blog_page
+extern contact_page
+extern login_page
+extern login_failed_page
+extern account_page
 extern missing_page

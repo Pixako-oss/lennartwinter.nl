@@ -1,0 +1,6 @@
+.env
+.git
+asmonly/.git
+asmonly/build
+build
+run.sh

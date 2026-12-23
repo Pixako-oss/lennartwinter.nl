@@ -1,6 +1,7 @@
 ASMONLY ?= asmonly
 LIBRARY := $(ASMONLY)/build/libasmonly.a
 SOURCES := $(wildcard src/*.asm src/*/*.asm)
+HEADERS := $(wildcard src/*.inc src/*/*.inc assets/*/* $(ASMONLY)/include/*.inc)
 OBJECTS := $(SOURCES:src/%.asm=build/%.o)
 PORT ?= 8080
 
@@ -12,9 +13,9 @@ build/website: $(OBJECTS) $(LIBRARY)
 $(LIBRARY): FORCE | $(ASMONLY)/Makefile
 	$(MAKE) -C $(ASMONLY)
 
-build/%.o: src/%.asm Makefile | $(ASMONLY)/Makefile
+build/%.o: src/%.asm $(HEADERS) Makefile | $(ASMONLY)/Makefile
 	@mkdir -p $(@D)
-	nasm -f elf64 -I $(ASMONLY)/include/ -I src/ -MD $(@:.o=.d) -o $@ $<
+	nasm -f elf64 -I $(ASMONLY)/include/ -I src/ -o $@ $<
 
 asmonly/Makefile:
 	git submodule update --init asmonly
@@ -27,7 +28,5 @@ clean:
 	$(MAKE) -C $(ASMONLY) clean
 
 FORCE:
-
--include $(OBJECTS:.o=.d)
 
 .PHONY: all run clean FORCE

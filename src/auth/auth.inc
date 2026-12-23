@@ -1,0 +1,9 @@
+extern Discord.is_configured
+extern Discord.authorize_url
+extern Discord.fetch_profile
+extern Discord.identifier
+extern Discord.username
+extern Discord.display_name
+extern login_start
+extern login_callback
+extern logout

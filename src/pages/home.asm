@@ -1,40 +1,33 @@
 %include "website.inc"
 
 sitepage HomePage
-page home_page, HomePage.table, Status.ok, "asmonly"
+page home_page, HomePage.table, Status.ok, "Lennart Winter"
 
-feature router_feature, "Router", "Matches the request path to a handler object, with a fallback page for everything else."
-feature page_feature, "Page", "A base class with virtual head, header, body and footer methods that each page can override."
-feature component_feature, "Component", "Reusable pieces of markup, like the navigation links above and this row."
-feature response_feature, "Response", "Collects the output, escapes text for HTML and sends it with the right headers."
-
-section .rodata
-
-align 8, db 0
-sample: dq sample_text, sample_end - sample_text
-sample_text:
-    db "view HelloPage.body", 10
-    db '    element "h1", "Hello"', 10
-    db '    element "p", "Written in assembly."', 10
-    db "endview", 10
-sample_end:
+codeline home_line, "route", 'site_router, "/", home_page'
+codeline style_line, "route", 'site_router, "/style.css", stylesheet'
+codeline server_line, "lea", "rdi, [site_server]"
+codeline run_line, "call", "Server.run"
 
 section .text
 
 view HomePage.body
-    element "h1", "Websites written in x86 assembly"
-    element "p", "asmonly is a small web framework for NASM. This page, its stylesheet and the server that sent it are all assembly.", 'class="lead"'
-    open "pre"
+    open "section", 'class="hero"'
+    open "div"
+    element "h1", "Lennart Winter"
+    element "p", "Welcome to my portfolio", 'class="subtitle"'
+    element "p", "This is where I show the things I make. Even this page is one of them: it is served by a web framework written in x86 assembly."
+    element "a", "See my projects", 'class="button" href="/projects"'
+    close "div"
+    open "figure"
+    open "pre", 'tabindex="0" aria-label="Assembly code"'
     open "code"
-    lea rax, [sample]
-    output rax
+    render home_line
+    render style_line
+    render server_line
+    render run_line
     close "code"
     close "pre"
-    element "h2", "What is in the library"
-    open "dl"
-    render router_feature
-    render page_feature
-    render component_feature
-    render response_feature
-    close "dl"
+    element "figcaption", "Part of the code that starts this website"
+    close "figure"
+    close "section"
 endview
