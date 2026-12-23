@@ -11,12 +11,12 @@ iend
 section .text
 
 view Project.render
-    open "article", 'class="card"'
+    open "article", 'class="row"'
     open "h2"
     output [self + Project.name]
     close "h2"
     open "time"
-    text "Created on "
+    text "Created "
     output [self + Project.created]
     close "time"
     open "p"

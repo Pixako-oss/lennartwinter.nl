@@ -5,6 +5,7 @@
 %include "components/tilemap.inc"
 %include "components/post.inc"
 %include "components/cachedasset.inc"
+%include "components/audio.inc"
 %include "pages/sitepage.inc"
 %include "models/user.inc"
 %include "models/session.inc"
@@ -13,9 +14,27 @@
 
 extern Blog.register
 extern AccountMenu.render
+extern Star.render
+extern Sound.render
+extern Loader.render
+extern sound_script
+extern navigation_script
+extern quiet_audio
+extern list_audio
+extern reading_audio
+extern missing_audio
+extern entrance_audio
+extern login_audio
+extern status_audio
+extern finale_audio
+extern prompt_audio
+extern accept_audio
+extern deny_audio
+extern Ticker.render
 extern Stylesheet.link
 extern stylesheet
-extern favicon, large_icon, touch_icon
+extern favicon, large_icon, touch_icon, star_image
+extern heading_font, text_font
 extern home_page
 extern projects_page
 extern blog_page

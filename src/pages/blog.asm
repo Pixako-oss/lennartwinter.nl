@@ -37,7 +37,7 @@ method Blog.register
 
 view BlogPage.body
     push r13
-    open "section", 'class="panel"'
+    open "section", 'class="page"'
     element "h1", "Blog"
     lea r13, [posts]
 .next:

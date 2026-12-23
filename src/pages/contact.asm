@@ -135,7 +135,7 @@ view ContactPage.render_form
     output rax
     raw '">'
     element "label", "Message", 'for="message"'
-    raw '<textarea id="message" name="message" rows="7" maxlength="2000" required>', 10
+    raw '<textarea id="message" name="message" rows="5" maxlength="2000" required>', 10
     lea rax, [message]
     output rax
     close "textarea"
@@ -144,7 +144,7 @@ view ContactPage.render_form
 endview
 
 view ContactPage.body
-    open "section", 'class="panel"'
+    open "section", 'class="gate"'
     element "h1", "Contact"
     mov rdi, req
     lea rsi, [sent_name]
@@ -158,7 +158,7 @@ view ContactPage.body
     call Session.user
     test rax, rax
     jz .anonymous
-    element "p", "Send me a message and I will reply to your email address."
+    element "p", "Send me a message and I will try to respond."
     mov rdi, self
     mov rsi, req
     mov rdx, res

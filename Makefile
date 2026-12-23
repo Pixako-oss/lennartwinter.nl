@@ -5,7 +5,7 @@ HEADERS := $(wildcard src/*.inc src/*/*.inc assets/*/* $(ASMONLY)/include/*.inc)
 OBJECTS := $(SOURCES:src/%.asm=build/%.o)
 PORT ?= 8080
 checksum = $(shell cat $(sort $(1)) | cksum | cut -d ' ' -f 1)
-VERSIONS := -DASSET_VERSION=$(call checksum,$(wildcard assets/*/*)) -DSTYLE_VERSION=$(call checksum,src/style.asm)
+VERSIONS := -DASSET_VERSION=$(call checksum,$(wildcard assets/*/*)) -DSTYLE_VERSION=$(call checksum,src/style.asm $(wildcard assets/*/*))
 
 all: build/website
 

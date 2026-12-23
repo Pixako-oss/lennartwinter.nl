@@ -38,7 +38,7 @@ view AdminPage.handle
 endview
 
 view AdminPage.render_message
-    open "article", 'class="post message"'
+    open "article", 'class="row message"'
     open "h2"
     lea rax, [self + Message.username]
     output rax
@@ -106,7 +106,7 @@ view AdminPage.render_messages
 .finish:
     test r13d, r13d
     jnz .more
-    element "p", "There are no messages here."
+    element "p", "There are no messages here.", 'class="pane"'
 .more:
     cmp r13d, PAGE_LIMIT
     jb .done
@@ -122,7 +122,7 @@ view AdminPage.render_messages
 endview
 
 view AdminPage.body
-    open "section", 'class="panel"'
+    open "section", 'class="page"'
     element "h1", "Messages"
     mov rdi, self
     mov rsi, req

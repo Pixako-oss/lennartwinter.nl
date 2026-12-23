@@ -97,7 +97,7 @@ view TileMap.render
     output rax
     raw '">'
 .next:
-    raw '<img alt="" decoding="async" fetchpriority="low" src="'
+    raw '<img alt="" decoding="sync" src="'
     output [r13 + Route.path]
     raw version_suffix
     add r13, Route_size

@@ -6,3 +6,4 @@ align 8, db 0
 %endmacro
 
 extern CachedAsset.table
+extern CachedAsset.allow

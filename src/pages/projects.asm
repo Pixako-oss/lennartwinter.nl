@@ -9,11 +9,9 @@ project cpponly_project, "cpponly", "2026-12-09", "A C++ web framework with rout
 section .text
 
 view ProjectsPage.body
-    open "section", 'class="panel wide"'
+    open "section", 'class="page"'
     element "h1", "Projects"
-    open "div", 'class="cards"'
     render phponly_project
     render cpponly_project
-    close "div"
     close "section"
 endview

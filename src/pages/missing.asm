@@ -7,7 +7,8 @@ section .text
 
 view MissingPage.body
     open "section", 'class="missing"'
-    element "p", "404", 'class="code"'
+    mov rdx, res
+    call Star.render
     element "h1", "Page not found"
     open "p"
     text "There is nothing at "

@@ -56,6 +56,22 @@ method Website.add_routes
     route site_router, "/favicon.ico", favicon
     route site_router, "/favicon.png", large_icon
     route site_router, "/apple-touch-icon.png", touch_icon
+    route site_router, "/star.webp", star_image
+    route site_router, "/fonts/vt323.woff2", heading_font
+    route site_router, "/fonts/tiny5.woff2", text_font
+    route site_router, "/sound.js", sound_script
+    route site_router, "/navigation.js", navigation_script
+    route site_router, "/audio/ambience-7.ogg", quiet_audio
+    route site_router, "/audio/ambience-1.ogg", list_audio
+    route site_router, "/audio/ambience-2.ogg", reading_audio
+    route site_router, "/audio/ambience-5.ogg", missing_audio
+    route site_router, "/audio/login-start.ogg", entrance_audio
+    route site_router, "/audio/login-loop.ogg", login_audio
+    route site_router, "/audio/status.ogg", status_audio
+    route site_router, "/audio/finale.ogg", finale_audio
+    route site_router, "/audio/prompt.wav", prompt_audio
+    route site_router, "/audio/accept.wav", accept_audio
+    route site_router, "/audio/deny.wav", deny_audio
     lea rdi, [sky]
     lea rsi, [site_router]
     call TileMap.register

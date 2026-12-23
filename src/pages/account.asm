@@ -35,8 +35,9 @@ view AccountPage.handle
 endview
 
 view AccountPage.body
-    open "section", 'class="panel"'
+    open "section", 'class="page"'
     element "h1", "Your account"
+    open "div", 'class="pane"'
     element "p", "These details come from your Discord account and are updated each time you log in."
     open "dl"
     detail "Name", User.display_name
@@ -46,5 +47,6 @@ view AccountPage.body
     open "form", 'method="post" action="/logout"'
     element "button", "Log out", 'class="button quiet"'
     close "form"
+    close "div"
     close "section"
 endview

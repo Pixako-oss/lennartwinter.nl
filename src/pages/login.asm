@@ -28,13 +28,13 @@ view LoginPage.handle
 endview
 
 view LoginPage.body
-    open "section", 'class="panel"'
+    open "section", 'class="gate"'
     element "h1", "Log in"
     call Discord.is_configured
     test eax, eax
     jz .unavailable
     element "p", "Log in with your Discord account. From Discord, this website only stores your ID and your names."
-    element "a", "Log in with Discord", 'class="button" href="/auth/discord"'
+    element "a", "Log in with Discord", 'class="button wide" href="/auth/discord"'
     jmp .done
 .unavailable:
     element "p", "Logging in is not set up yet."
@@ -43,9 +43,9 @@ view LoginPage.body
 endview
 
 view LoginFailedPage.body
-    open "section", 'class="panel"'
+    open "section", 'class="gate"'
     element "h1", "Login failed"
     element "p", "Discord did not confirm the login, or it took too long. Please try again."
-    element "a", "Try again", 'class="button" href="/login"'
+    element "a", "Try again", 'class="button wide" href="/login"'
     close "section"
 endview

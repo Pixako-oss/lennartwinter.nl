@@ -42,21 +42,10 @@ view HomePage.about
     close "li"
     close "ul"
     close "div"
-    element "p", "I'm an engineer by nature. If you see smelly code, it means you haven't paid me enough to buy proper cooking instruments."
     close "section"
 endview
 
-view HomePage.body
-    open "section", 'class="hero"'
-    open "div"
-    element "h1", "Lennart Winter"
-    element "p", "Welcome to my website", 'class="subtitle"'
-    element "p", "A 21-year-old software developer from the Netherlands with a fixation on DevOps and all things Linux."
-    open "div", 'class="actions"'
-    element "a", "See my projects", 'class="button" href="/projects"'
-    element "a", "Read the blog", 'class="button quiet" href="/blog"'
-    close "div"
-    close "div"
+view HomePage.code
     open "figure"
     open "pre", 'tabindex="0" aria-label="Assembly code"'
     open "code"
@@ -68,7 +57,42 @@ view HomePage.body
     close "pre"
     element "figcaption", "Part of the code that starts this website"
     close "figure"
+endview
+
+view HomePage.introduction
+    open "section", 'class="centered"'
+    element "h2", "Who am I?"
+    element "p", "A 21-year-old software developer from the Netherlands with a fixation on DevOps and all things Linux."
+    open "div", 'class="actions"'
+    element "a", "See my projects", 'class="button" href="/projects"'
+    element "a", "Read the blog", 'class="button quiet" href="/blog"'
+    close "div"
     close "section"
+endview
+
+view HomePage.body
+    open "section", 'class="hero"'
+    open "button", 'class="launch" type="button" aria-label="Star"'
+    mov rdx, res
+    call Star.render
+    close "button"
+    open "div"
+    open "h1"
+    text "Lennart "
+    element "span", "Winter"
+    close "h1"
+    element "p", "Welcome to my website", 'class="subtitle"'
+    close "div"
+    close "section"
+    open "div", 'class="divider"'
+    close "div"
+    open "div", 'class="sheet"'
+    mov rdx, res
+    call HomePage.introduction
     mov rdx, res
     call HomePage.about
+    mov rdx, res
+    call HomePage.code
+    element "p", "I'm an engineer by nature. If you see smelly code, it means you haven't paid me enough to buy proper cooking instruments.", 'class="centered"'
+    close "div"
 endview

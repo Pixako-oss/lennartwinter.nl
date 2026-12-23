@@ -10,7 +10,7 @@ iend
 
 section .text
 
-view CachedAsset.handle
+view CachedAsset.allow
     mov rdi, res
     literal rsi, "Cache-Control"
     literal rdx, "public, max-age=604800"
@@ -18,6 +18,10 @@ view CachedAsset.handle
     cmp qword [req + Request.query + String.length], 0
     cmovne rdx, rax
     call Response.header
+endview
+
+view CachedAsset.handle
+    call CachedAsset.allow
     mov rdi, self
     mov rsi, req
     mov rdx, res
