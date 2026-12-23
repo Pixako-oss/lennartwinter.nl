@@ -3,7 +3,14 @@
 implement User
 record current_user, User
 
+string admin_identifier, "544531983628238851"
+
 section .text
+
+method User.is_admin
+    add rdi, User.discord_id
+    lea rsi, [admin_identifier]
+    jmp String.equals
 
 method User.login
     push rbx

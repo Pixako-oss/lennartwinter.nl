@@ -34,6 +34,8 @@ method Website.migrate
     call Model.migrate
     lea rdi, [Session.model_object]
     call Model.migrate
+    lea rdi, [Message.model_object]
+    call Model.migrate
     call Database.close
 .done:
     ret
@@ -43,12 +45,17 @@ method Website.add_routes
     route site_router, "/projects", projects_page
     route site_router, "/blog", blog_page
     route site_router, "/contact", contact_page
+    route site_router, "/contact", contact_submit, Method.post
+    route site_router, "/admin", admin_page
     route site_router, "/login", login_page
     route site_router, "/account", account_page
     route site_router, "/auth/discord", login_start
     route site_router, "/auth/discord/callback", login_callback
     route site_router, "/logout", logout, Method.post
     route site_router, "/style.css", stylesheet
+    route site_router, "/favicon.ico", favicon
+    route site_router, "/favicon.png", large_icon
+    route site_router, "/apple-touch-icon.png", touch_icon
     lea rdi, [sky]
     lea rsi, [site_router]
     call TileMap.register

@@ -2,18 +2,18 @@
 
 %define TILE_COUNT 15
 
-string jpeg_type, "image/jpeg"
+string tile_type, "image/avif"
 
 %macro tile 1
 %defstr tile_name %1
-%strcat tile_file "assets/sky/", tile_name, ".jpg"
-%strcat tile_path "/sky/", tile_name, ".jpg"
+%strcat tile_file "assets/sky/", tile_name, ".avif"
+%strcat tile_path "/sky/", tile_name, ".avif"
 string %%path, tile_path
 [section .rodata]
 %%image: incbin tile_file
 %%end:
 align 8, db 0
-%%asset: dq Asset.table, jpeg_type, %%image, %%end - %%image
+%%asset: dq CachedAsset.table, tile_type, %%image, %%end - %%image
 __SECT__
     dq 0, %%path, %%asset, 0
 %endmacro

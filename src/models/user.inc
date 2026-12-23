@@ -5,4 +5,5 @@ model User, "users"
 endmodel
 
 extern User.login
+extern User.is_admin
 extern current_user

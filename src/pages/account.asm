@@ -5,6 +5,16 @@ page account_page, AccountPage.table, Status.ok, "Account | Lennart Winter"
 
 string login_path, "/login"
 
+%macro detail 2
+    open "div"
+    element "dt", %1
+    open "dd"
+    lea rax, [current_user + %2]
+    output rax
+    close "dd"
+    close "div"
+%endmacro
+
 section .text
 
 view AccountPage.handle
@@ -26,21 +36,15 @@ endview
 
 view AccountPage.body
     open "section", 'class="panel"'
-    open "h1"
-    text "Hi, "
-    lea rax, [current_user + User.display_name]
-    output rax
-    close "h1"
-    open "p"
-    text "You are logged in with the Discord account "
-    open "strong"
-    lea rax, [current_user + User.username]
-    output rax
-    close "strong"
-    text "."
-    close "p"
+    element "h1", "Your account"
+    element "p", "These details come from your Discord account and are updated each time you log in."
+    open "dl"
+    detail "Name", User.display_name
+    detail "Discord username", User.username
+    detail "Discord ID", User.discord_id
+    close "dl"
     open "form", 'method="post" action="/logout"'
-    element "button", "Log out", 'class="button"'
+    element "button", "Log out", 'class="button quiet"'
     close "form"
     close "section"
 endview

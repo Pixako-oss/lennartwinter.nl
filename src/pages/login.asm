@@ -1,12 +1,31 @@
 %include "website.inc"
 
-sitepage LoginPage
+sitepage LoginPage, LoginPage.handle
 page login_page, LoginPage.table, Status.ok, "Log in | Lennart Winter"
 
 sitepage LoginFailedPage
 page login_failed_page, LoginFailedPage.table, Status.bad_request, "Login failed | Lennart Winter"
 
+string account_path, "/account"
+
 section .text
+
+view LoginPage.handle
+    mov rdi, req
+    call Session.user
+    test rax, rax
+    jnz .known
+    mov rdi, self
+    mov rsi, req
+    mov rdx, res
+    call Page.handle
+    jmp .done
+.known:
+    mov rdi, res
+    lea rsi, [account_path]
+    call Response.redirect
+.done:
+endview
 
 view LoginPage.body
     open "section", 'class="panel"'
@@ -14,7 +33,7 @@ view LoginPage.body
     call Discord.is_configured
     test eax, eax
     jz .unavailable
-    element "p", "Log in with your Discord account. This website only stores your Discord ID and your names."
+    element "p", "Log in with your Discord account. From Discord, this website only stores your ID and your names."
     element "a", "Log in with Discord", 'class="button" href="/auth/discord"'
     jmp .done
 .unavailable:

@@ -4,6 +4,8 @@ SOURCES := $(wildcard src/*.asm src/*/*.asm)
 HEADERS := $(wildcard src/*.inc src/*/*.inc assets/*/* $(ASMONLY)/include/*.inc)
 OBJECTS := $(SOURCES:src/%.asm=build/%.o)
 PORT ?= 8080
+checksum = $(shell cat $(sort $(1)) | cksum | cut -d ' ' -f 1)
+VERSIONS := -DASSET_VERSION=$(call checksum,$(wildcard assets/*/*)) -DSTYLE_VERSION=$(call checksum,src/style.asm)
 
 all: build/website
 
@@ -15,7 +17,7 @@ $(LIBRARY): FORCE | $(ASMONLY)/Makefile
 
 build/%.o: src/%.asm $(HEADERS) Makefile | $(ASMONLY)/Makefile
 	@mkdir -p $(@D)
-	nasm -f elf64 -I $(ASMONLY)/include/ -I src/ -o $@ $<
+	nasm -f elf64 -I $(ASMONLY)/include/ -I src/ $(VERSIONS) -o $@ $<
 
 asmonly/Makefile:
 	git submodule update --init asmonly

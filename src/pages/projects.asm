@@ -3,17 +3,17 @@
 sitepage ProjectsPage
 page projects_page, ProjectsPage.table, Status.ok, "Projects | Lennart Winter"
 
-project asmonly_project, "asmonly", "A web framework written in x86 assembly. It has its own HTTP server, router, pages and components, and does not use a C library.", "https://github.com/Pixako-oss/asmonly"
-project website_project, "lennartwinter.nl", "The website you are looking at. It is built with asmonly, so the pages and the styling are written in assembly too.", "https://github.com/Pixako-oss/lennartwinter.nl"
+project phponly_project, "phponly", "2024-11-06", "A lightweight PHP web framework made for developing web applications with ease whilst not taking a performance hit like with Laravel.", "https://github.com/SaturnHosting/Phponly"
+project cpponly_project, "cpponly", "2026-12-09", "A C++ web framework with routing, views, forms, sessions, MySQL models and background jobs. Its command line tool creates, builds and runs projects.", "https://github.com/Pixako-oss/cpponly"
 
 section .text
 
 view ProjectsPage.body
-    open "section", 'class="panel"'
+    open "section", 'class="panel wide"'
     element "h1", "Projects"
     open "div", 'class="cards"'
-    render asmonly_project
-    render website_project
+    render phponly_project
+    render cpponly_project
     close "div"
     close "section"
 endview
