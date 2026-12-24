@@ -17,7 +17,7 @@ view Post.body
     mov rsi, req
     mov rdx, res
     call [self + Post.content]
-    phrase "a", "Terug naar alle berichten", "Back to all posts", 'class="button quiet" href="/blog"'
+    phrase "a", "Terug naar alle berichten", "Back to all posts", "Zurück zu allen Beiträgen", 'class="button quiet" href="/blog"'
     close "div"
     close "article"
 endview

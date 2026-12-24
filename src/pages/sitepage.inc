@@ -11,10 +11,11 @@ istruc PageTable
 iend
 %endmacro
 
-%macro titled_page 5
+%macro titled_page 6
 %strcat dutch_title %4, " | Lennart Winter"
 %strcat english_title %5, " | Lennart Winter"
-translation %%title, dutch_title, english_title
+%strcat german_title %6, " | Lennart Winter"
+translation %%title, dutch_title, english_title, german_title
 [section .data]
 align 8, db 0
 %1: dq %2, %3, %%title

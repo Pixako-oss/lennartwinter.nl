@@ -16,7 +16,7 @@ view Project.render
     output [self + Project.name]
     close "h2"
     open "time"
-    say "Gemaakt op ", "Created "
+    say "Gemaakt op ", "Created ", "Erstellt am "
     output [self + Project.created]
     close "time"
     open "p"
@@ -25,11 +25,11 @@ view Project.render
     raw '<a class="button quiet" target="_blank" rel="noopener" href="'
     output [self + Project.source]
     raw '" aria-label="'
-    say "Broncode van ", "Source code of "
+    say "Broncode van ", "Source code of ", "Quellcode von "
     output [self + Project.name]
-    say " (opent in een nieuw tabblad)", " (opens in a new tab)"
+    say " (opent in een nieuw tabblad)", " (opens in a new tab)", " (öffnet in einem neuen Tab)"
     raw '">'
-    say "Broncode", "Source code"
+    say "Broncode", "Source code", "Quellcode"
     close "a"
     close "article"
 endview

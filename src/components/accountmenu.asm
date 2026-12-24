@@ -11,21 +11,21 @@ view AccountMenu.render_user
     close "button"
     open "div", 'class="menu" id="account-menu" popover'
     open "p"
-    say "Ingelogd als ", "Logged in as "
+    say "Ingelogd als ", "Logged in as ", "Angemeldet als "
     open "strong"
     lea rax, [self + User.username]
     output rax
     close "strong"
     close "p"
-    phrase "a", "Je account", "Your account", 'href="/account"'
+    phrase "a", "Je account", "Your account", "Dein Konto", 'href="/account"'
     mov rdi, self
     call User.is_admin
     test eax, eax
     jz .logout
-    phrase "a", "Berichten", "Messages", 'href="/admin"'
+    phrase "a", "Berichten", "Messages", "Nachrichten", 'href="/admin"'
 .logout:
     open "form", 'method="post" action="/logout"'
-    phrase "button", "Uitloggen", "Log out"
+    phrase "button", "Uitloggen", "Log out", "Abmelden"
     close "form"
     close "div"
 endview
@@ -41,6 +41,6 @@ view AccountMenu.render
     call AccountMenu.render_user
     jmp .done
 .anonymous:
-    phrase "a", "Inloggen", "Log in", 'class="account" href="/login"'
+    phrase "a", "Inloggen", "Log in", "Anmelden", 'class="account" href="/login"'
 .done:
 endview

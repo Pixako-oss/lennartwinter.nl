@@ -2,10 +2,10 @@
 
 %defstr asset_version ASSET_VERSION
 
-navlink home_link, "/", "Home", "Home"
-navlink projects_link, "/projects", "Projecten", "Projects"
-navlink blog_link, "/blog", "Blog", "Blog"
-navlink contact_link, "/contact", "Contact", "Contact"
+navlink home_link, "/", "Home", "Home", "Home"
+navlink projects_link, "/projects", "Projecten", "Projects", "Projekte"
+navlink blog_link, "/blog", "Blog", "Blog", "Blog"
+navlink contact_link, "/contact", "Contact", "Contact", "Kontakt"
 
 section .text
 
@@ -47,11 +47,11 @@ endview
 
 view SitePage.head
     raw '<meta name="description" content="'
-    say "De website van Lennart Winter", "The website of Lennart Winter"
+    say "De website van Lennart Winter", "The website of Lennart Winter", "Die Website von Lennart Winter"
     raw '">'
     raw '<meta property="og:site_name" content="Lennart Winter"><meta property="og:type" content="website">'
     raw '<meta property="og:description" content="'
-    say "De website van Lennart Winter", "The website of Lennart Winter"
+    say "De website van Lennart Winter", "The website of Lennart Winter", "Die Website von Lennart Winter"
     raw '"><meta property="og:title" content="'
     translate [self + Page.title]
     raw '"><meta name="theme-color" content="#000000">'
@@ -75,7 +75,7 @@ view SitePage.header
     call Response.header
     mov rdx, res
     call Loader.render
-    phrase "a", "Naar de inhoud", "Skip to content", 'class="skip" href="#content"'
+    phrase "a", "Naar de inhoud", "Skip to content", "Zum Inhalt", 'class="skip" href="#content"'
     render sky
     open "header"
     mov rdx, res
@@ -86,7 +86,7 @@ view SitePage.header
     element "span", "Winter"
     close "a"
     raw '<nav aria-label="'
-    say "Hoofdmenu", "Main"
+    say "Hoofdmenu", "Main", "Hauptmenü"
     raw '">'
     mov rsi, req
     mov rdx, res
@@ -110,7 +110,7 @@ view SitePage.footer
     open "footer"
     open "div", 'class="bar"'
     raw '<nav aria-label="'
-    say "Voettekst", "Footer"
+    say "Voettekst", "Footer", "Fußzeile"
     raw '">'
     mov rsi, req
     mov rdx, res
@@ -119,15 +119,15 @@ view SitePage.footer
     close "nav"
     element "p", "© 2026 Lennart Winter"
     open "p", 'class="note"'
-    say "Achtergrond: ", "Background: "
+    say "Achtergrond: ", "Background: ", "Hintergrund: "
     element "a", "The Triangulum Galaxy", 'href="https://esahubble.org/images/heic1901a/"'
     text ", NASA, ESA, and M. Durbin, J. Dalcanton, and B. F. Williams (University of Washington), "
     element "a", "CC BY 4.0", 'href="https://creativecommons.org/licenses/by/4.0/"'
     close "p"
     open "p", 'class="note"'
-    say "Pictogram: bewerkt van ", "Icon: edited from "
+    say "Pictogram: bewerkt van ", "Icon: edited from ", "Symbol: bearbeitet nach "
     element "a", "The sky around the star HD 10180", 'href="https://www.eso.org/public/images/eso1035b/"'
-    say ", ESO, Digitized Sky Survey 2. Met dank aan: Davide De Martin, ", ", ESO, Digitized Sky Survey 2. Acknowledgement: Davide De Martin, "
+    say ", ESO, Digitized Sky Survey 2. Met dank aan: Davide De Martin, ", ", ESO, Digitized Sky Survey 2. Acknowledgement: Davide De Martin, ", ", ESO, Digitized Sky Survey 2. Mit Dank an: Davide De Martin, "
     element "a", "CC BY 4.0", 'href="https://creativecommons.org/licenses/by/4.0/"'
     close "p"
     close "div"

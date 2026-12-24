@@ -4,7 +4,7 @@
 %define NEWEST 0x7fffffffffffffff
 
 sitepage AdminPage, AdminPage.handle
-titled_page admin_page, AdminPage.table, Status.ok, "Berichten", "Messages"
+titled_page admin_page, AdminPage.table, Status.ok, "Berichten", "Messages", "Nachrichten"
 
 string login_path, "/login"
 string before_name, "before"
@@ -101,12 +101,12 @@ view AdminPage.render_messages
     call AdminPage.render_message
     jmp .next
 .failed:
-    phrase "p", "De berichten konden niet worden geladen.", "The messages could not be loaded.", 'class="notice problem" role="alert"'
+    phrase "p", "De berichten konden niet worden geladen.", "The messages could not be loaded.", "Die Nachrichten konnten nicht geladen werden.", 'class="notice problem" role="alert"'
     jmp .done
 .finish:
     test r13d, r13d
     jnz .more
-    phrase "p", "Er zijn hier geen berichten.", "There are no messages here.", 'class="pane"'
+    phrase "p", "Er zijn hier geen berichten.", "There are no messages here.", "Hier gibt es keine Nachrichten.", 'class="pane"'
 .more:
     cmp r13d, PAGE_LIMIT
     jb .done
@@ -117,7 +117,7 @@ view AdminPage.render_messages
     lea rax, [oldest]
     output rax
     raw '">'
-    say "Oudere berichten", "Older messages"
+    say "Oudere berichten", "Older messages", "Ältere Nachrichten"
     close "a"
 .done:
     pop r13
@@ -125,14 +125,14 @@ endview
 
 view AdminPage.body
     open "section", 'class="page"'
-    phrase "h1", "Berichten", "Messages"
+    phrase "h1", "Berichten", "Messages", "Nachrichten"
     mov rdi, self
     mov rsi, req
     mov rdx, res
     call AdminPage.render_messages
     cmp qword [before + String.length], 0
     je .done
-    phrase "a", "Nieuwste berichten", "Newest messages", 'class="button quiet" href="/admin"'
+    phrase "a", "Nieuwste berichten", "Newest messages", "Neueste Nachrichten", 'class="button quiet" href="/admin"'
 .done:
     close "section"
 endview

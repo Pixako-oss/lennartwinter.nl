@@ -6,11 +6,11 @@ struc Project
     .source resq 1
 endstruc
 
-%macro project 6
+%macro project 7
 string %%name, %2
 string %%created, %3
 string %%source, %4
-translation %%summary, %5, %6
+translation %%summary, %5, %6, %7
 [section .data]
 align 8, db 0
 %1: dq Project.table, %%name, %%created, %%summary, %%source

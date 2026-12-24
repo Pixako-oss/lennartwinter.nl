@@ -222,15 +222,15 @@ cached_asset stylesheet, ContentType.css
     rule "footer nav a+a:before", "content:none"
     endmedia
     media "(max-width:30rem)"
-    rule ".brand", "font-size:1.500rem"
-    rule ".language button", "padding:0 .25rem"
-    rule ".language svg", "width:21px;height:14px"
-    rule ".account", "font-size:1rem;letter-spacing:0"
+    rule ".brand", "font-size:1.375rem"
+    rule ".language button", "padding:0 .1875rem"
+    rule ".language svg", "width:18px;height:12px"
+    rule ".sound", "margin:0 .25rem"
+    rule ".account", "gap:.375rem;font-size:1rem;letter-spacing:0"
     rule ".account span", "max-width:18vw"
     endmedia
     media "(max-width:23rem)"
-    rule ".brand", "font-size:1.250rem"
-    rule ".sound", "margin:0 .25rem"
+    rule ".brand", "font-size:1.125rem"
     rule "header nav a", "font-size:1rem;letter-spacing:0"
     endmedia
     media "(prefers-reduced-motion:reduce)"
