@@ -4,9 +4,9 @@ struc NavLink
     .label resq 1
 endstruc
 
-%macro navlink 3
+%macro navlink 4
 string %%path, %2
-string %%label, %3
+translation %%label, %3, %4
 [section .data]
 align 8, db 0
 %1: dq NavLink.table, %%path, %%label

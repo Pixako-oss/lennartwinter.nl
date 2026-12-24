@@ -1,15 +1,15 @@
 %include "website.inc"
 
 sitepage AccountPage, AccountPage.handle
-page account_page, AccountPage.table, Status.ok, "Account | Lennart Winter"
+titled_page account_page, AccountPage.table, Status.ok, "Account", "Account"
 
 string login_path, "/login"
 
-%macro detail 2
+%macro detail 3
     open "div"
-    element "dt", %1
+    phrase "dt", %1, %2
     open "dd"
-    lea rax, [current_user + %2]
+    lea rax, [current_user + %3]
     output rax
     close "dd"
     close "div"
@@ -25,7 +25,7 @@ view AccountPage.handle
     mov rdi, self
     mov rsi, req
     mov rdx, res
-    call Page.handle
+    call SitePage.handle
     jmp .done
 .anonymous:
     mov rdi, res
@@ -36,16 +36,16 @@ endview
 
 view AccountPage.body
     open "section", 'class="page"'
-    element "h1", "Your account"
+    phrase "h1", "Je account", "Your account"
     open "div", 'class="pane"'
-    element "p", "These details come from your Discord account and are updated each time you log in."
+    phrase "p", "Deze gegevens komen van je Discord-account en worden bijgewerkt elke keer dat je inlogt.", "These details come from your Discord account and are updated each time you log in."
     open "dl"
-    detail "Name", User.display_name
-    detail "Discord username", User.username
-    detail "Discord ID", User.discord_id
+    detail "Naam", "Name", User.display_name
+    detail "Discord-gebruikersnaam", "Discord username", User.username
+    detail "Discord-ID", "Discord ID", User.discord_id
     close "dl"
     open "form", 'method="post" action="/logout"'
-    element "button", "Log out", 'class="button quiet"'
+    phrase "button", "Uitloggen", "Log out", 'class="button quiet"'
     close "form"
     close "div"
     close "section"

@@ -49,6 +49,6 @@ view NavLink.render
     raw ' aria-current="true"'
 .label:
     raw ">"
-    output [self + NavLink.label]
+    translate [self + NavLink.label]
     close "a"
 endview

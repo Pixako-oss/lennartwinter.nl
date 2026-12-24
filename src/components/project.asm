@@ -16,16 +16,20 @@ view Project.render
     output [self + Project.name]
     close "h2"
     open "time"
-    text "Created "
+    say "Gemaakt op ", "Created "
     output [self + Project.created]
     close "time"
     open "p"
-    output [self + Project.summary]
+    translate [self + Project.summary]
     close "p"
     raw '<a class="button quiet" target="_blank" rel="noopener" href="'
     output [self + Project.source]
-    raw '" aria-label="Source code of '
+    raw '" aria-label="'
+    say "Broncode van ", "Source code of "
     output [self + Project.name]
-    raw ' (opens in a new tab)">Source code</a>'
+    say " (opent in een nieuw tabblad)", " (opens in a new tab)"
+    raw '">'
+    say "Broncode", "Source code"
+    close "a"
     close "article"
 endview

@@ -116,7 +116,7 @@ view login_callback.handle
     lea rdi, [login_failed_page]
     mov rsi, req
     mov rdx, res
-    call Page.handle
+    call SitePage.handle
 .done:
 endview
 

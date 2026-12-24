@@ -39,12 +39,14 @@ class SoundPlayer {
     static fade = 0.3;
     static departure = 8;
     static finale = "finale.ogg";
+    static translation = "accept.wav";
     static gestures = ["click", "keydown", "touchend"];
 
     constructor(button) {
         this.button = button;
         this.enabled = SoundPlayer.read("sound") !== "off";
         this.playing = [];
+        this.language = document.documentElement.lang;
         this.select();
         this.show();
         button.addEventListener("click", () => this.toggle());
@@ -76,12 +78,19 @@ class SoundPlayer {
     change() {
         const { loop } = this.soundtrack;
         this.select();
+        this.translate();
         if (!this.context) return;
         const running = this.context.state === "running";
         if (loop !== this.soundtrack.loop) this.started = undefined;
         else if (running) this.playEffect().catch(() => {});
         if (!running && !this.started) this.stop();
         this.start();
+    }
+
+    translate() {
+        const { lang } = document.documentElement;
+        if (lang !== this.language) this.soundtrack.effect = SoundPlayer.translation;
+        this.language = lang;
     }
 
     show() {

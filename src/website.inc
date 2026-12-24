@@ -1,4 +1,5 @@
 %include "asmonly.inc"
+%include "components/language.inc"
 %include "components/navlink.inc"
 %include "components/project.inc"
 %include "components/codeline.inc"

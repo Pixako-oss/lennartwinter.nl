@@ -4,7 +4,7 @@
 %define NEWEST 0x7fffffffffffffff
 
 sitepage AdminPage, AdminPage.handle
-page admin_page, AdminPage.table, Status.ok, "Messages | Lennart Winter"
+titled_page admin_page, AdminPage.table, Status.ok, "Berichten", "Messages"
 
 string login_path, "/login"
 string before_name, "before"
@@ -28,7 +28,7 @@ view AdminPage.handle
     cmovz rdi, rcx
     mov rsi, req
     mov rdx, res
-    call Page.handle
+    call SitePage.handle
     jmp .done
 .anonymous:
     mov rdi, res
@@ -101,12 +101,12 @@ view AdminPage.render_messages
     call AdminPage.render_message
     jmp .next
 .failed:
-    element "p", "The messages could not be loaded.", 'class="notice problem" role="alert"'
+    phrase "p", "De berichten konden niet worden geladen.", "The messages could not be loaded.", 'class="notice problem" role="alert"'
     jmp .done
 .finish:
     test r13d, r13d
     jnz .more
-    element "p", "There are no messages here.", 'class="pane"'
+    phrase "p", "Er zijn hier geen berichten.", "There are no messages here.", 'class="pane"'
 .more:
     cmp r13d, PAGE_LIMIT
     jb .done
@@ -116,21 +116,23 @@ view AdminPage.render_messages
     raw '<a class="button quiet" href="/admin?before='
     lea rax, [oldest]
     output rax
-    raw '">Older messages</a>'
+    raw '">'
+    say "Oudere berichten", "Older messages"
+    close "a"
 .done:
     pop r13
 endview
 
 view AdminPage.body
     open "section", 'class="page"'
-    element "h1", "Messages"
+    phrase "h1", "Berichten", "Messages"
     mov rdi, self
     mov rsi, req
     mov rdx, res
     call AdminPage.render_messages
     cmp qword [before + String.length], 0
     je .done
-    element "a", "Newest messages", 'class="button quiet" href="/admin"'
+    phrase "a", "Nieuwste berichten", "Newest messages", 'class="button quiet" href="/admin"'
 .done:
     close "section"
 endview

@@ -7,7 +7,7 @@ section .text
 view Post.body
     open "article", 'class="page"'
     open "h1"
-    output [self + Post.heading]
+    translate [self + Post.heading]
     close "h1"
     open "time"
     output [self + Post.date]
@@ -17,7 +17,7 @@ view Post.body
     mov rsi, req
     mov rdx, res
     call [self + Post.content]
-    element "a", "Back to all posts", 'class="button quiet" href="/blog"'
+    phrase "a", "Terug naar alle berichten", "Back to all posts", 'class="button quiet" href="/blog"'
     close "div"
     close "article"
 endview
@@ -28,14 +28,14 @@ view Post.preview
     raw '<a href="'
     output [self + Post.route + Route.path]
     raw '">'
-    output [self + Post.heading]
+    translate [self + Post.heading]
     close "a"
     close "h2"
     open "time"
     output [self + Post.date]
     close "time"
     open "p"
-    output [self + Post.summary]
+    translate [self + Post.summary]
     close "p"
     close "article"
 endview

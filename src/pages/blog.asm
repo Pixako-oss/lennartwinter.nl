@@ -1,7 +1,7 @@
 %include "website.inc"
 
 sitepage BlogPage
-page blog_page, BlogPage.table, Status.ok, "Blog | Lennart Winter"
+titled_page blog_page, BlogPage.table, Status.ok, "Blog", "Blog"
 
 %macro publish 1
 extern %1

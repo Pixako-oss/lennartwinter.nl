@@ -1,7 +1,12 @@
 %include "website.inc"
 
 sitepage HomePage
-page home_page, HomePage.table, Status.ok, "Lennart Winter"
+translation home_title, "Lennart Winter", "Lennart Winter"
+
+section .data
+
+align 8, db 0
+home_page: dq HomePage.table, Status.ok, home_title
 
 codeline home_line, "route", 'site_router, "/", home_page'
 codeline style_line, "route", 'site_router, "/style.css", stylesheet'
@@ -13,32 +18,32 @@ section .text
 view HomePage.about
     open "section", 'class="about"'
     open "div"
-    element "h2", "Work-qualified"
+    phrase "h2", "Vakbekwaam in", "Work-qualified"
     open "ul"
-    element "li", "Laravel and PHP"
+    phrase "li", "Laravel en PHP", "Laravel and PHP"
     element "li", "MySQL"
     element "li", "Python 3.4"
-    element "li", "C#, WinUI 3 and UWP"
+    phrase "li", "C#, WinUI 3 en UWP", "C#, WinUI 3 and UWP"
     element "li", "Visual Basic"
     open "li"
-    text "Sockets in most programming languages: Python, C, "
+    say "Sockets in de meeste programmeertalen: Python, C, ", "Sockets in most programming languages: Python, C, "
     element "span", "C++", 'class="whole"'
-    text ", C#, you name it"
+    say ", C#, noem maar op", ", C#, you name it"
     close "li"
-    element "li", "Docker and containerization"
-    element "li", "Diagrams"
+    phrase "li", "Docker en containerisatie", "Docker and containerization"
+    phrase "li", "Diagrammen", "Diagrams"
     close "ul"
     close "div"
     open "div"
-    element "h2", "Can (probably) do"
+    phrase "h2", "Kan ik (waarschijnlijk) ook", "Can (probably) do"
     open "ul"
     element "li", "Node.js"
     element "li", "C++"
-    element "li", "Front-end stuff (HTML, CSS and JS)"
+    phrase "li", "Front-end-dingen (HTML, CSS en JS)", "Front-end stuff (HTML, CSS and JS)"
     open "li"
-    text "Sit and listen in corporate meetings, "
-    element "s", "argue with managers"
-    text " create mutual understanding between departments"
+    say "Stilzitten en luisteren in zakelijke vergaderingen, ", "Sit and listen in corporate meetings, "
+    phrase "s", "ruziën met managers", "argue with managers"
+    say " wederzijds begrip creëren tussen afdelingen", " create mutual understanding between departments"
     close "li"
     close "ul"
     close "div"
@@ -47,7 +52,9 @@ endview
 
 view HomePage.code
     open "figure"
-    open "pre", 'tabindex="0" aria-label="Assembly code"'
+    raw '<pre tabindex="0" aria-label="'
+    say "Assemblycode", "Assembly code"
+    raw '">'
     open "code"
     render home_line
     render style_line
@@ -55,24 +62,26 @@ view HomePage.code
     render run_line
     close "code"
     close "pre"
-    element "figcaption", "Part of the code that starts this website"
+    phrase "figcaption", "Een deel van de code die deze website start", "Part of the code that starts this website"
     close "figure"
 endview
 
 view HomePage.introduction
     open "section", 'class="centered"'
-    element "h2", "Who am I?"
-    element "p", "A 21-year-old software developer from the Netherlands with a fixation on DevOps and all things Linux."
+    phrase "h2", "Wie ben ik?", "Who am I?"
+    phrase "p", "Een 21-jarige softwareontwikkelaar uit Nederland met een fixatie op DevOps en alles wat met Linux te maken heeft.", "A 21-year-old software developer from the Netherlands with a fixation on DevOps and all things Linux."
     open "div", 'class="actions"'
-    element "a", "See my projects", 'class="button" href="/projects"'
-    element "a", "Read the blog", 'class="button quiet" href="/blog"'
+    phrase "a", "Bekijk mijn projecten", "See my projects", 'class="button" href="/projects"'
+    phrase "a", "Lees de blog", "Read the blog", 'class="button quiet" href="/blog"'
     close "div"
     close "section"
 endview
 
 view HomePage.body
     open "section", 'class="hero"'
-    open "button", 'class="launch" type="button" aria-label="Star"'
+    raw '<button class="launch" type="button" aria-label="'
+    say "Ster", "Star"
+    raw '">'
     mov rdx, res
     call Star.render
     close "button"
@@ -81,7 +90,7 @@ view HomePage.body
     text "Lennart "
     element "span", "Winter"
     close "h1"
-    element "p", "Welcome to my website", 'class="subtitle"'
+    phrase "p", "Welkom op mijn website", "Welcome to my website", 'class="subtitle"'
     close "div"
     close "section"
     open "div", 'class="divider"'
@@ -93,6 +102,6 @@ view HomePage.body
     call HomePage.about
     mov rdx, res
     call HomePage.code
-    element "p", "I'm an engineer by nature. If you see smelly code, it means you haven't paid me enough to buy proper cooking instruments.", 'class="centered"'
+    phrase "p", "Ik ben een engineer in hart en nieren. Als je code ziet die stinkt, heb je me niet genoeg betaald om fatsoenlijk kookgerei te kopen.", "I'm an engineer by nature. If you see smelly code, it means you haven't paid me enough to buy proper cooking instruments.", 'class="centered"'
     close "div"
 endview

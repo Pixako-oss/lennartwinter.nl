@@ -15,10 +15,24 @@ class Page {
         return [...this.content.querySelectorAll(".sound ~ .account,.sound ~ .menu")];
     }
 
+    get language() {
+        return this.content.documentElement.lang;
+    }
+
+    keepFields(other) {
+        for (const field of this.content.querySelectorAll("main :is(input,textarea)")) {
+            const copy = other.content.getElementById(field.id);
+            if (copy) copy.value = field.value;
+        }
+    }
+
     replace(other) {
+        if (this.language !== other.language) this.keepFields(other);
+        this.content.documentElement.lang = other.language;
         this.content.title = other.content.title;
+        this.content.querySelector(".sound").ariaLabel = other.content.querySelector(".sound").getAttribute("aria-label");
         this.content.querySelector(".sky").style.animationDelay = other.content.querySelector(".sky").style.animationDelay;
-        for (const selector of ["header nav", "main", "footer"]) {
+        for (const selector of [".skip", "header nav", ".language", "main", "footer"]) {
             this.content.querySelector(selector).replaceWith(other.content.querySelector(selector));
         }
         const incoming = other.account;
@@ -51,6 +65,7 @@ class PageRequest {
 
 class PageNavigator {
     static scrollDelay = 100;
+    static patience = 200;
 
     constructor(loader) {
         this.loader = loader;
@@ -82,7 +97,7 @@ class PageNavigator {
         const link = event.target.closest("a[href]");
         if (!link || event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         if (link.target || link.origin !== location.origin || link.hash) return;
-        if (!PageNavigator.isPage(link)) return this.loader.show();
+        if (!PageNavigator.isPage(link)) return;
         event.preventDefault();
         this.visit(new PageRequest(link.href), () => location.assign(link.href));
     }
@@ -105,18 +120,20 @@ class PageNavigator {
         if (this.sending) return;
         this.controller?.abort();
         const { signal } = this.controller = new AbortController();
-        const covered = this.loader.show();
+        const waiting = setTimeout(() => this.loader.show(), PageNavigator.patience);
         this.sending = request.sends;
         try {
             const { address, page } = await request.load(signal);
-            await covered;
             if (signal.aborted) return;
             if (page.version !== this.current.version) return location.assign(address);
+            await this.loader.show();
+            if (signal.aborted) return;
             this.show(address, page, scroll);
             this.loader.hide();
         } catch {
             if (!signal.aborted) reload();
         } finally {
+            clearTimeout(waiting);
             if (!signal.aborted) this.sending = false;
         }
     }
@@ -128,11 +145,12 @@ class PageNavigator {
             if (address !== location.href) history.pushState({ scroll: 0 }, "", address);
         }
         this.address = PageNavigator.path(location);
+        const position = scroll ?? (this.current.language === page.language ? 0 : scrollY);
         this.current.replace(page);
         const main = document.querySelector("main");
         main.tabIndex = -1;
         main.focus({ preventScroll: true });
-        scrollTo(0, scroll ?? 0);
+        scrollTo(0, position);
         document.dispatchEvent(new Event("pagechange"));
     }
 }

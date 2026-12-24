@@ -52,6 +52,7 @@ method Website.add_routes
     route site_router, "/auth/discord", login_start
     route site_router, "/auth/discord/callback", login_callback
     route site_router, "/logout", logout, Method.post
+    route site_router, "/language", language_submit, Method.post
     route site_router, "/style.css", stylesheet
     route site_router, "/favicon.ico", favicon
     route site_router, "/favicon.png", large_icon
