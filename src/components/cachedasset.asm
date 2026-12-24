@@ -6,6 +6,7 @@ align 8, db 0
 CachedAsset.table:
 istruc HandlerTable
     at HandlerTable.handle, dq CachedAsset.handle
+    at HandlerTable.stateless, dq 1
 iend
 
 section .text

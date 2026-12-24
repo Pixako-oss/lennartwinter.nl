@@ -73,6 +73,11 @@ method ContactPage.validate
     cmp ecx, MESSAGE_LIMIT
     ja .done
     mov rdi, rbx
+    call Message.reserve
+    test eax, eax
+    lea rax, [save_problem]
+    jz .done
+    mov rdi, rbx
     call Message.is_too_soon
     test eax, eax
     lea rax, [soon_problem]

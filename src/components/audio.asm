@@ -21,6 +21,7 @@ align 8, db 0
 Audio.table:
 istruc HandlerTable
     at HandlerTable.handle, dq Audio.handle
+    at HandlerTable.stateless, dq 1
 iend
 
 section .text

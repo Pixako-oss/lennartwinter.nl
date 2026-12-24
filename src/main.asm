@@ -14,6 +14,7 @@ method Website.configure
     sub rsp, 24
     lea rsi, [env_path]
     call Env.load
+    call Discord.is_configured
     lea rdi, [host_name]
     mov rsi, rsp
     call Env.get

@@ -38,12 +38,32 @@ method Session.now
     system time
     ret
 
+method Session.purge
+    sub rsp, 24
+    call Session.now
+    mov [rsp], rax
+    literal rdi, "DELETE FROM `sessions` WHERE `expires_at`<=?"
+    call Statement.prepare
+    test rax, rax
+    jz .done
+    mov edi, TYPE_INTEGER
+    mov rsi, rsp
+    call Statement.bind
+    call Statement.execute
+    test eax, eax
+    jz .done
+    call Statement.close
+.done:
+    add rsp, 24
+    ret
+
 method Session.start
     push rbx
     push r12
     sub rsp, 40
     mov rbx, rdi
     mov r12, rsi
+    call Session.purge
     mov rdi, rsp
     mov esi, TOKEN_SIZE
     call Random.fill

@@ -6,6 +6,7 @@ model Message, "messages"
     integer created_at
 endmodel
 
+extern Message.reserve
 extern Message.is_too_soon
 extern Message.send
 extern current_message

@@ -47,11 +47,11 @@ endview
 
 view SitePage.head
     raw '<meta name="description" content="'
-    say "Het portfolio van Lennart Winter.", "The portfolio of Lennart Winter."
+    say "De website van Lennart Winter", "The website of Lennart Winter"
     raw '">'
     raw '<meta property="og:site_name" content="Lennart Winter"><meta property="og:type" content="website">'
     raw '<meta property="og:description" content="'
-    say "Het portfolio van Lennart Winter.", "The portfolio of Lennart Winter."
+    say "De website van Lennart Winter", "The website of Lennart Winter"
     raw '"><meta property="og:title" content="'
     translate [self + Page.title]
     raw '"><meta name="theme-color" content="#000000">'
@@ -68,6 +68,10 @@ view SitePage.header
     mov rdi, res
     literal rsi, "Cache-Control"
     literal rdx, "private, no-cache"
+    call Response.header
+    mov rdi, res
+    literal rsi, "Content-Security-Policy"
+    literal rdx, "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
     call Response.header
     mov rdx, res
     call Loader.render

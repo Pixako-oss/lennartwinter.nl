@@ -4,8 +4,24 @@
 
 implement Message
 record current_message, Message
+buffer lock_name, 48
 
 section .text
+
+method Message.reserve
+    push rbx
+    mov rbx, [rdi + User.id]
+    lea rdi, [lock_name]
+    call Buffer.clear
+    lea rdi, [lock_name]
+    literal rsi, "website-message-"
+    call Buffer.append_string
+    lea rdi, [lock_name]
+    mov rsi, rbx
+    call Buffer.append_number
+    lea rdi, [lock_name]
+    pop rbx
+    jmp Database.lock
 
 method Message.is_too_soon
     push rbx
